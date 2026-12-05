@@ -93,6 +93,26 @@ a plan again from Billing.
   charging your customers until you cancel them at the gateway.
 </Warning>
 
+## Profile pictures come from Gravatar
+
+When an account has no profile picture of its own, Keyplar shows its
+[Gravatar](https://gravatar.com) — the picture that person has registered for their email address,
+if any. If they have none, the avatar shows their initials.
+
+This puts a third party in front of your customers, so it belongs in your privacy policy:
+
+- **What Gravatar receives.** A hashed form of the email address, plus what any web request
+  carries — the IP address and browser of whoever is looking at the avatar. The email address
+  itself is never sent.
+- **Who sends it.** The viewer's browser, when the avatar appears on screen. A customer's own
+  browser looks up their own picture in the portal. Your browser looks up your customers' pictures
+  when you view **Analytics** → **Top customers** in the admin panel.
+- **What a hash protects.** It hides the address in transit, but anyone holding the same address
+  can produce the same hash and match it. Treat it as personal data, not anonymous data.
+
+When a customer deletes their account, their email address is replaced, so no further lookups are
+made for them. Anything Gravatar recorded before then is covered by Gravatar's own privacy policy.
+
 ## Retention at a glance
 
 | Data | Customer deletes their account | You close the store |
@@ -103,6 +123,7 @@ a plan again from Billing.
 | GitHub collaborator access | Revoked immediately | Revoked |
 | Your uploaded download files | Untouched — they're yours | Deleted after 30 days |
 | Orders, order lines, subscriptions | **Retained** for tax and accounting | Deleted after 30 days |
+| Gravatar lookups | Stop immediately — Keyplar never stores them | Stop when the store goes offline |
 
 ## Wording for your privacy policy
 
@@ -125,6 +146,12 @@ accountant, not something Keyplar sets.
 >
 > **If this store closes.** If the store is closed, all data — including the order records above —
 > is deleted within 30 days.
+>
+> **Profile pictures.** If you don't have a profile picture with us, we show your Gravatar. To do
+> this, your browser (and the browsers of our staff viewing your account) requests the image from
+> Gravatar, a service run by Automattic, using a scrambled (hashed) form of your email address.
+> Gravatar receives that hash and standard connection details such as your IP address. If you
+> have no Gravatar, your initials are shown instead.
 
 ## Store isolation
 
