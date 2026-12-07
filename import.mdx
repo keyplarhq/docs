@@ -1,86 +1,155 @@
 ---
-title: "Importing past orders"
+title: "Importing past sales"
 sidebarTitle: "Import"
-description: "Backfill everything you sold before Keyplar, so returning customers find their purchases already waiting."
+description: "Bring in everything you sold before Keyplar, so returning customers find their purchases already waiting."
 icon: "database"
 ---
 
-Import pulls your history out of a connected gateway and into your store: customers, orders,
-subscriptions and — where the gateway issues them — license keys.
+<Note>
+  Import is included on the **Starter** and **Pro** plans. See [Billing and plans](/billing).
+</Note>
 
-Run it once when you set up, and again any time you suspect something was missed.
+Import brings your history from a connected gateway into your store: products, past orders and
+customers, subscriptions and, where the gateway issues them, license keys.
+
+Run it once when you set up. Run it again later to bring in sales made since the last import.
 
 ## Before you start
 
-The gateway must be [connected](/gateways/overview) with valid credentials. Import reads through
-the gateway's API, so the same key that powers post-checkout fulfillment powers this.
+[Connect the gateway](/gateways/overview) in **Settings** first. Import reads through the
+gateway's API, so it uses the same API key that delivers new purchases.
 
-## Run an import
+## What gets imported
 
-Open **Import**. Each connected gateway has a card. Press **Start import**.
+What comes in depends on the gateway.
 
-It runs in the background — you can leave the page, close the tab, and come back. The card shows
-**Queued**, then **Running**, then **Last run complete**.
+| | Stripe | Lemon Squeezy | Polar |
+| --- | --- | --- | --- |
+| **Products** | Yes | Yes | Yes |
+| **Past orders and customers** | Yes | Yes | Yes |
+| **Subscriptions** | Yes | Yes | Yes |
+| **License keys** | — | Yes | Yes |
 
-### What it imports, in order
+- **Products** are added to your catalog, so you can choose what each one delivers. Where the
+  gateway describes what a product grants, matching benefits are created for you. See the
+  [Lemon Squeezy](/gateways/lemon-squeezy#catalog-sync-can-create-benefits-for-you) and
+  [Polar](/gateways/polar#other-polar-benefit-types-are-recorded-not-recreated) pages for details.
+- **Past orders and customers** come in together. Customers who have never signed in get an
+  account, so their orders are waiting in your portal when they do.
+- **Subscriptions** come in active and past, with their renewal dates, linked to the orders that
+  paid for them.
+- **License keys** keep the gateway's own values, so customers keep the key they already have
+  and it keeps working.
+
+Stripe has no license keys step because Stripe doesn't issue keys. After a Stripe import,
+customers get their keys from the benefits on your Keyplar products. See
+[Import brings orders, not entitlements](/gateways/stripe#import-brings-orders-not-entitlements).
+
+## Your first import
+
+The first time you open **Import**, it walks you through three steps: **Choose source**,
+**Review** and **Import**.
+
+If no gateway is connected yet, the page asks you to connect one first. Click **Go to Settings**.
 
 <Steps>
-  <Step title="Catalog">
-    Products from the gateway, and their external ID mappings. Where the gateway describes
-    entitlements, matching benefits are created — see the
-    [Lemon Squeezy](/gateways/lemon-squeezy#catalog-sync-can-create-benefits-for-you) and
-    [Polar](/gateways/polar#other-polar-benefit-types-are-recorded-not-recreated) pages for what
-    each one brings across.
+  <Step title="Choose source">
+    Under **Where are your past sales?**, pick the gateway you've been selling through. A gateway
+    that isn't connected shows **Not connected** with a **Connect in Settings** button.
+
+    Click **Continue**.
   </Step>
-  <Step title="Orders">
-    Every past purchase, with its customer. Accounts are created for buyers who have never signed
-    in, so their orders are waiting when they do.
+  <Step title="Review">
+    **What comes in from** your gateway lists each step of the import and what it brings in.
+    Check it, then click **Start import**.
   </Step>
-  <Step title="Subscriptions">
-    Recurring plans, linked to the orders that paid for them.
-  </Step>
-  <Step title="Licenses">
-    Only for gateways that issue their own keys — **Lemon Squeezy** and **Polar**. Existing keys
-    are imported with their original values, so customers keep the key they already have.
+  <Step title="Import">
+    The import starts and the page shows its progress.
   </Step>
 </Steps>
 
-## Re-running is safe
+### It runs in the background
 
-Import tracks how far it got and resumes from there. Running it again picks up where it left off
-rather than starting over.
+You can leave the page, close the tab and come back. The import keeps going without you, because
+a large history can take a while to read from your gateway.
 
-Records are matched on the gateway's own order ID and updated in place, so nothing is duplicated
-and no second license key is issued — however many times you run it.
+It's also safe to run more than once. Records are matched on the gateway's own IDs and updated in
+place, so nothing is duplicated and no second license key is issued.
 
-### Restart from the beginning
+### Follow the progress
 
-The **Restart from beginning** toggle clears that progress and re-runs every stage from scratch.
-Use it when you've fixed a catalog mapping and want old orders re-evaluated against it. It's just
-as safe: same upsert, no duplicates.
+Progress is a checklist with one line per step. Each step shows where it stands:
+
+| State | Meaning |
+| --- | --- |
+| **Done** | This step finished. |
+| **In progress** | The import is working on this step now. |
+| **Starting soon** | The import is about to begin with this step. |
+| **Waiting** | This step runs after the ones above it. |
+| **Stopped here** | The import stopped during this step. See [If an import stops](#if-an-import-stops). |
+
+The page updates by itself while the import runs. Counts appear once the whole import finishes.
+
+## Import again
+
+After your first import finishes, **Import** shows **Your payment gateways**: one row per gateway.
+Each row shows when it last imported and what came in, for example
+"Last import 3 March 2026 · 33 products, 120 orders and 14 subscriptions".
+
+Click **Import again** on a row to bring in anything sold on that gateway since your last import.
+The dialog lists what will come in. Click **Start import** to begin.
+
+A gateway you haven't imported from yet shows **Import** instead. A gateway that isn't connected
+shows **Connect**, which opens **Settings**.
+
+### Start over from the beginning
+
+The **Import again** dialog has a **Start over from the beginning** checkbox. Tick it to go
+through all of that gateway's history again, not just what's new.
+
+Use it when something looks missing, such as an old order a customer can't find. It takes longer
+than a normal import, because it reads everything again. It's just as safe: existing records are
+updated, not duplicated.
+
+<Info>
+  Earlier versions of the Import screen had a **⋯** menu with **Re-import everything**. That's now the
+  **Start over from the beginning** checkbox.
+</Info>
+
+## If an import stops
+
+Sometimes an import can't finish, for example when the gateway rejects the API key.
+
+The gateway's row then shows **Last import stopped**, with the progress checklist and a notice
+saying which step it stopped at. What was already imported is kept.
+
+- **Show details** reveals the error message from the gateway. It usually tells you what went
+  wrong, such as an invalid or revoked API key. Fix the cause, for example by updating the key in
+  **Settings**.
+- **Try again**, in the row's header, starts the import again. It picks up where it stopped, so
+  nothing already imported is read twice.
+
+If your first import stops, the same notice and **Try again** button appear on the **Import**
+step of the guide.
 
 ## After the import
 
-Look at **Products** first. Purchases for external IDs you hadn't mapped will have created
+Look at **Products** first. Purchases of gateway products you hadn't mapped will have created
 [placeholder products](/catalog/products#auto-created-products), each with no benefits attached.
 
-For each one, either adopt it — attach the benefits it should grant — or
+For each one, either adopt it by attaching the benefits it should grant, or
 [merge](/catalog/products#merge-duplicate-products) it into the real product. Once the mapping is
-right, the benefits reach those old orders too.
+right, those old orders get the benefits too.
 
 <Tip>
-  Do a small import first if you can — connect a test-mode account, import, and see what the
-  catalog looks like before running it against years of live sales.
+  If you can, try a small import first. Connect a test-mode account, import, and see how your
+  catalog looks before importing years of live sales.
 </Tip>
 
 ## Limits and expectations
 
-- **How far back it reaches** depends on the gateway's API, and some go further than others.
-  Import takes what's available.
-- **It's throttled on purpose** so it doesn't trip your gateway's rate limits. A large history
-  takes a while; that's normal.
+- **How far back it reaches** depends on the gateway's API. Import takes what the gateway
+  makes available.
+- **It's paced on purpose** so it stays within your gateway's rate limits. A large history takes
+  a while, and that's normal.
 - **Nothing is charged and nothing is emailed.** Importing an order doesn't notify the customer.
-- **A failed run isn't lost work.** The card shows the error, and starting again resumes from the
-  last completed point.
-
-Import is available on every plan.
