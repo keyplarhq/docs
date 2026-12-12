@@ -1,37 +1,60 @@
 ---
 title: "Billing and plans"
-description: "What Starter and Pro include, how the trial works, and how to manage or cancel your Keyplar subscription."
+description: "What Free and Pro include, what happens at the Free order limit, and how to upgrade, switch to yearly or cancel."
 icon: "credit-card"
 ---
 
-**Billing** is your store's own subscription to Keyplar — separate from the payment gateway you
-charge your customers through. It's one of the two admin pages that stay open before you
-subscribe (the other is Settings).
+**Billing** is your store's own plan with Keyplar. It's separate from the payment gateway you
+charge your customers through. Every new store starts on **Free**, with no card, and you upgrade
+to **Pro** from this page whenever you need more.
 
 ## Plans
 
-| | Starter | Pro |
+| | Free | Pro |
 | --- | --- | --- |
-| **Price** | $29 / month | $79 / month |
-| Orders | Unlimited | Unlimited |
+| **Price** | $0, no card | $29 / month or $290 / year |
+| New orders per month | 50 | Unlimited |
 | License API calls | Unlimited | Unlimited |
 | Connected gateways | Unlimited | Unlimited |
 | Order and catalog import | Yes | Yes |
 | File downloads, license keys, links, custom benefits | Yes | Yes |
-| GitHub repository access | — | Yes |
-| Analytics dashboard | — | Yes |
-| Custom domain | — | Yes |
-| Your own logo, no "Powered by Keyplar" | — | Yes |
-| Storage | 25 GB | 250 GB |
-| Download bandwidth per month | 100 GB | 1,000 GB |
-| Admin seats | 3 | 10 |
+| GitHub repository access, Google Drive access, services | No | Yes |
+| Analytics dashboard | No | Yes |
+| Custom domain | No | Yes |
+| Your own logo, no "Powered by Keyplar" | No | Yes |
+| Storage | 1 GB | 100 GB |
+| Download bandwidth per month | 10 GB | 500 GB |
+| Admin seats | 1 | 10 |
 
 Both plans carry a maximum upload size per file, shown on the upload area in
 [Benefits](/benefits/downloads).
 
 <Note>
-  Orders, License API calls and connected gateways are unlimited by design and are never metered.
-  Growing your sales never costs you more here.
+  License API calls and connected gateways are never metered on any plan. The only count is new
+  orders on Free, and Pro has no count at all.
+</Note>
+
+## The Free order limit
+
+Free covers **50 new orders every calendar month**. Every order your store receives that month
+counts, whichever gateway it comes from, including $0 orders and subscription renewals. Orders you
+import from earlier months don't count, so you can bring your whole history over on Free.
+
+What happens as you approach and pass it:
+
+- **At 40 orders (80%)** you get an email.
+- **At 50 orders (100%)** you get another, and the admin panel asks you to upgrade. Your customers
+  keep receiving everything they buy, and the portal keeps working.
+- **At 100 orders (twice the limit)**, new orders are still recorded, but what they deliver waits.
+  Customers see that their purchase is confirmed and delivery is on its way. Upgrade and every
+  waiting delivery goes out at once.
+
+The count restarts on the first day of each month. Refunding or deleting an order doesn't lower
+it.
+
+<Note>
+  **One Free store per person.** If you run more than one store, any store beyond your first needs
+  Pro. A gateway account can be connected to only one Free store.
 </Note>
 
 Need something the plans don't cover? Email [support@keyplar.com](mailto:support@keyplar.com) —
@@ -39,33 +62,33 @@ custom arrangements are possible and appear on your Billing page as an option to
 
 ## Subscribing
 
-Open **Billing**, pick a plan, and check out. A card is required even when a trial is running —
-you're just not charged until it ends.
+Open **Billing**, pick Pro, choose **Monthly** or **Yearly**, and check out. Yearly costs ten
+months' price, so two months are free. Pro starts with a 14-day trial: you enter a card at
+checkout and aren't charged until it ends.
 
 <Note>
   **One trial per customer.** If you cancel and subscribe again later, billing starts
   immediately.
 </Note>
 
-Until you subscribe, most admin pages show a prompt to pick a plan. Settings and Billing stay
-fully usable, so you can connect a gateway and look around first.
-
 ## Changing plans
 
-Switch from **Billing**. Upgrading unlocks the new plan's features immediately.
+Switch from **Billing**. Upgrading unlocks Pro's features immediately, and switching between
+monthly and yearly billing starts the new period from today.
 
 Downgrading is safe by design: nothing is deleted. If you're over the new plan's storage limit,
 uploads pause until you're back under it, but **published files keep serving** — your customers
 are never cut off by your billing decisions. Custom domains and logos stop applying if you drop
-to a plan without branding, and come back if you upgrade again.
+to Free, and come back if you upgrade again.
 
 ## Usage
 
 The usage panel shows how much of your plan the store has consumed:
 
-- **Storage** — total size of your uploaded download files
-- **Bandwidth** — download traffic this month, reset monthly
-- **Admin seats** — how many of your team slots are in use
+- **Orders** (Free only): new orders this month, reset monthly
+- **Storage**: total size of your uploaded download files
+- **Bandwidth**: download traffic this month, reset monthly
+- **Admin seats**: how many of your team slots are in use
 
 You get an email at 80% and again at 100% before anything stops. Running out pauses new uploads
 or downloads — never your customers' existing access.
@@ -78,9 +101,9 @@ or downloads — never your customers' existing access.
 
 ## Cancelling and resuming
 
-**Cancel subscription** stops the plan at the end of the current billing period — you keep
-everything until then. The panel switches to showing the date it ends, with a **Resume
-subscription** button to change your mind before that.
+**Cancel subscription** stops Pro at the end of the current billing period, and the store moves
+to Free then. You keep everything Pro gives you until that date. The panel shows when it ends,
+with a **Resume subscription** button to change your mind before that.
 
 ## Payment method and invoices
 
