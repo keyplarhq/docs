@@ -23,7 +23,7 @@ Use these words. They match what merchants see in the product.
 | Use | Not |
 | --- | --- |
 | **store** — one merchant's Keyplar instance | tenant, workspace, site |
-| **admin panel** — the merchant's side of the store | dashboard (that's a page inside it), backend |
+| **dashboard** — the merchant's side of the store. Say **Keyplar dashboard** on a page's first mention and wherever a gateway's dashboard is nearby | admin panel, admin console, backend |
 | **portal** — the customer's side of the store | frontend, storefront |
 | **customer** — someone who bought from the merchant | user, end user, buyer (in headings) |
 | **admin** — someone with admin access to a store | staff, member, operator |
@@ -55,7 +55,7 @@ Other conventions:
 
 **Document:**
 
-- Anything a merchant can see or do inside their own store's admin panel and portal
+- Anything a merchant can see or do inside their own store's dashboard and portal
 - Setup they perform in their own payment gateway
 - The License API, for their developers
 
