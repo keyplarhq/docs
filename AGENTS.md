@@ -49,7 +49,11 @@ Other conventions:
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
 - Prefer explaining *why* a behaviour exists over listing it — merchants act on reasons
-- Every plan-gated feature carries a `<Note>` naming the plan, at the top of the page or section
+- Every plan-gated feature carries a `<Note>` at the top of the page or section saying it needs a
+  plan that includes it, and pointing to keyplar.com/pricing and **Billing**
+- Never name a plan (Free, Pro, …) or quote a price, limit or trial length. Plans change in the
+  Keyplar operator's settings without a docs edit, so a name or number here goes stale. Say "a
+  plan without charge" and "a paid plan" where the distinction matters
 
 ## Content boundaries
 
