@@ -79,8 +79,8 @@ Store API scopes.
 
 ## Conventions
 
-- **Money** is `{ "amountMinor": 4900, "currency": "usd" }`, an integer in the currency's smallest
-  unit.
+- **Money** is `{ "amountMinor": 4900, "currency": "USD" }`, an integer in the currency's smallest
+  unit. Currency codes are upper-case ISO 4217, as in webhook payloads.
 - **Dates** are ISO 8601 strings in UTC.
 - **Ids** are UUIDs. Orders also carry an `orderNumber`, the `#1042` your customers see. Search
   accepts it.
