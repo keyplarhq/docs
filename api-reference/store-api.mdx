@@ -38,9 +38,10 @@ Authorization: Bearer ak_your_key_here
 ```
 
 **API keys** are for your own servers. Create one on the **API** page of your Keyplar dashboard and
-tick what it may reach. Each area has a read and a write box. Write never includes read, so a script
-that changes something and reads it back needs both. The key is shown once; Keyplar stores only a
-hash of it.
+tick what it may reach under **Manage your store**. Each area has a read and a write box. Write
+never includes read, so a script that changes something and reads it back needs both. The key is
+shown once; Keyplar stores only a hash of it. You can rename a key or change its boxes later from
+its menu; the change applies to its next request, and the key itself stays the same.
 
 **Connected apps** are for apps other people build, and for AI assistants. They sign in as one of
 your admins with OAuth 2.1 (authorization code with PKCE), and that admin picks what the app may do
@@ -72,8 +73,9 @@ access, ban them or disconnect their app on the **API** page, their next call is
 
 `GET /me` needs no scope. It tells you which store and scopes a token has.
 
-The [License API](/api-reference/introduction) uses its own scope, **License API** on the key form.
-A key can hold it alongside Store API scopes.
+The [License API](/api-reference/introduction) has its own box on the key form, **License checks**.
+It lets your software check a customer's key and reaches nothing else. A key can hold it alongside
+Store API scopes.
 
 ## Conventions
 
@@ -133,8 +135,11 @@ Calls aren't metered or billed.
 
 ## Every change is logged
 
-The **API** page of your Keyplar dashboard lists the changes made with each key and by each
-connected app for 30 days, including refused attempts. Reads aren't logged.
+**Recent changes** on the **API** page of your Keyplar dashboard lists the changes made with each
+key and by each connected app for 30 days, including refused attempts. Open one to see who made
+it, through which key or app, what it changed, the request and its input, and why it was refused.
+Names, emails, messages and keys are redacted in the log, responses aren't kept, and reads
+aren't logged.
 
 ## What the API can't do
 

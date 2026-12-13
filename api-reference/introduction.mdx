@@ -33,7 +33,8 @@ below is relative to it.
   </Step>
   <Step title="Create a key">
     Give it a name that says where it's used — `Desktop app production`, `License server` — and
-    tick **License API**. Leave the Store API boxes empty unless the same server needs them.
+    tick **License checks**. Leave the **Manage your store** boxes empty unless the same server
+    needs them.
   </Step>
   <Step title="Copy it now">
     The key is shown **once**, at creation. Keyplar stores only a hash of it, so it can't be
@@ -162,7 +163,7 @@ license and who it belongs to:
 | --- | --- | --- |
 | `400` | Body isn't valid JSON, or fails validation. The response includes `details` with the offending field and message. | Fix the request |
 | `401` | Missing, malformed, unknown or revoked API key | Check the key |
-| `403` | The key wasn't given **License API** access, or the store is suspended | Check the key's access |
+| `403` | The key doesn't have **License checks** ticked, or the store is suspended | Check the key's access |
 | `429` | Rate limit exceeded | Wait `Retry-After` seconds |
 
 ```json 400 response
