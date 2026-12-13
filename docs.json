@@ -64,7 +64,8 @@
             "pages": [
               "settings/store",
               "settings/custom-domain",
-              "settings/team"
+              "settings/team",
+              "settings/ai-assistants"
             ]
           },
           {
@@ -81,18 +82,23 @@
         "tab": "API reference",
         "groups": [
           {
-            "group": "Introduction",
+            "group": "License API",
             "pages": [
-              "api-reference/introduction"
-            ]
-          },
-          {
-            "group": "Licenses",
-            "pages": [
+              "api-reference/introduction",
               "api-reference/licenses/validate",
               "api-reference/licenses/activate",
               "api-reference/licenses/deactivate"
             ]
+          },
+          {
+            "group": "Store API",
+            "pages": [
+              "api-reference/store-api"
+            ]
+          },
+          {
+            "group": "Store API endpoints",
+            "openapi": "api-reference/openapi.json"
           }
         ]
       }

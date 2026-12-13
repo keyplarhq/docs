@@ -8,8 +8,11 @@ icon: "code"
 The License API lets your software check whether a customer's license key is good, register the
 machine it's running on, and release that seat again later.
 
-Calls are never metered on any plan. Creating API keys needs a plan that includes them, and keys
-you've already made keep working if your plan changes.
+Calls are never metered on any plan. Creating a License API key needs a plan that includes the API
+or license key benefits, and keys you've already made keep working if your plan changes.
+
+To read or change the rest of your store, such as orders, customers and products, see the
+[Store API](/api-reference/store-api).
 
 ## Base URL
 
@@ -29,8 +32,8 @@ below is relative to it.
     In your Keyplar dashboard, go to **API**.
   </Step>
   <Step title="Create a key">
-    Give it a name that says where it's used — `Desktop app production`, `License server`. Keys
-    carry the `licenses` scope.
+    Give it a name that says where it's used — `Desktop app production`, `License server` — and
+    tick **License API**. Leave the Store API boxes empty unless the same server needs them.
   </Step>
   <Step title="Copy it now">
     The key is shown **once**, at creation. Keyplar stores only a hash of it, so it can't be
@@ -159,7 +162,7 @@ license and who it belongs to:
 | --- | --- | --- |
 | `400` | Body isn't valid JSON, or fails validation. The response includes `details` with the offending field and message. | Fix the request |
 | `401` | Missing, malformed, unknown or revoked API key | Check the key |
-| `403` | The key lacks the `licenses` scope, or the store is suspended | Check the key's scopes |
+| `403` | The key wasn't given **License API** access, or the store is suspended | Check the key's access |
 | `429` | Rate limit exceeded | Wait `Retry-After` seconds |
 
 ```json 400 response

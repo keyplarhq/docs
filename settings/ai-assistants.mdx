@@ -1,0 +1,92 @@
+---
+title: "AI assistants"
+description: "Connect Claude, ChatGPT, Cursor and other assistants to your store, and choose what they may do."
+icon: "sparkles"
+---
+
+<Note>
+  Connecting AI assistants needs a plan that includes it. See
+  [keyplar.com/pricing](https://keyplar.com/pricing) or your **Billing** page. Assistants already
+  connected keep working if your plan changes.
+</Note>
+
+Connect an AI assistant and you can run your store by asking. For example, "find the order for
+jane@example.com", "why can't this customer activate their key?", "what did we make last month?"
+or "disable the key on order #1042". The assistant uses the same operations as the
+[Store API](/api-reference/store-api), and only those you allow.
+
+Assistants connect over MCP, the protocol Claude, ChatGPT, Cursor and many other tools use for
+outside services. Nothing needs installing: your store is the server.
+
+## Connect an assistant
+
+Your store's server URL is on the **API** page of your Keyplar dashboard:
+
+```
+https://yourstore.keyplar.com/mcp
+```
+
+<Tabs>
+  <Tab title="Claude">
+    In Claude, open **Settings → Connectors**, add a custom connector, paste the server URL and
+    select **Connect**.
+  </Tab>
+  <Tab title="ChatGPT">
+    In ChatGPT, open **Settings → Apps and connectors** and create a custom connector. It may sit
+    under the advanced settings. Paste the server URL and choose OAuth as the authentication.
+  </Tab>
+  <Tab title="Cursor">
+    Add the server to `.cursor/mcp.json` in your project, or to the global file in your home
+    folder:
+
+    ```json
+    { "mcpServers": { "yourstore": { "url": "https://yourstore.keyplar.com/mcp" } } }
+    ```
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http yourstore https://yourstore.keyplar.com/mcp
+    ```
+
+    Then type `/mcp` in Claude Code and choose **Authenticate**.
+  </Tab>
+</Tabs>
+
+Each assistant then opens your store's sign-in page. Sign in with your admin account, and a
+consent screen shows what the assistant is asking for.
+
+## Read-only or read and write
+
+The consent screen lists what the assistant will be able to see, then what it will be able to
+change. Turn off **Allow changes too** to connect read-only. A read-only assistant can still
+answer almost any question about your store, and nothing it does can change it.
+
+Keyplar marks the actions that can't be undone, such as canceling a subscription, regenerating a
+key, merging products or changing a customer's email, as destructive, so assistants that
+respect it ask you to confirm before running them.
+
+Only admins can connect an assistant, and each connection acts as the admin who made it.
+
+<Warning>
+  An assistant reads what your customers wrote, such as names, notes and service messages. Someone
+  could write instructions there hoping an assistant follows them. Keep an eye on what your
+  assistant proposes to change, and connect read-only if you only need answers.
+</Warning>
+
+## See what assistants changed
+
+The **API** page lists **Connected apps**: each assistant, the admin who connected it, and whether
+it can make changes. **Recent changes** below it shows every change made by an assistant or an
+API key over the last 30 days.
+
+## Disconnect an assistant
+
+On the **API** page, open the menu on the app's row in **Connected apps** and choose
+**Disconnect**. It loses access on its next request. Removing someone's admin access on
+[Team](/settings/team) disconnects every assistant they connected.
+
+## What assistants can't do
+
+Assistants can't change your billing or plan, delete your store, manage admins, API keys,
+webhook endpoints or gateway credentials, change settings, erase a customer's data, or create
+access links. Those stay in the Keyplar dashboard.
