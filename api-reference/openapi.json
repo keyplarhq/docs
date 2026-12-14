@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Acme Studio API (Keyplar)",
+    "title": "Keyplar Store API",
     "version": "1.0.0",
-    "description": "Manage a Keyplar store from your own code. Authenticate with an API key (`Authorization: Bearer ak_\u2026`) or an OAuth access token. Lists are paginated with `limit` and `cursor`; errors are `{ error: { type, message, details? } }`."
+    "description": "Read and change your Keyplar store from your own code. Authenticate with an API key (`Authorization: Bearer ak_\u2026`) or an OAuth access token. Every store has its own base URL: replace `yourstore` with your store's address."
   },
   "servers": [
     {
