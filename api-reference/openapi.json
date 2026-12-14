@@ -607,7 +607,8 @@
                       "description": "The store's own address (portal and dashboard)."
                     },
                     "reportingCurrency": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "ISO 4217 code, upper case (USD)."
                     },
                     "gateways": {
                       "type": "array",
@@ -1186,7 +1187,8 @@
                   "type": "object",
                   "properties": {
                     "currency": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "The reporting currency, ISO 4217 upper case (USD)."
                     },
                     "from": {
                       "type": "string"
@@ -1334,7 +1336,7 @@
                               },
                               "currency": {
                                 "type": "string",
-                                "description": "ISO 4217 code, lower case."
+                                "description": "ISO 4217 code, upper case (USD)."
                               }
                             },
                             "required": [
@@ -1384,7 +1386,7 @@
                               },
                               "currency": {
                                 "type": "string",
-                                "description": "ISO 4217 code, lower case."
+                                "description": "ISO 4217 code, upper case (USD)."
                               }
                             },
                             "required": [
@@ -1972,7 +1974,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
@@ -1999,7 +2001,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
@@ -2550,7 +2552,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -2577,7 +2579,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -2641,7 +2643,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -2668,7 +2670,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -2695,7 +2697,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -2773,7 +2775,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
@@ -5818,7 +5820,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
@@ -6446,7 +6448,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -6598,7 +6600,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
@@ -7140,7 +7142,7 @@
                             },
                             "currency": {
                               "type": "string",
-                              "description": "ISO 4217 code, lower case."
+                              "description": "ISO 4217 code, upper case (USD)."
                             }
                           },
                           "required": [
@@ -7292,7 +7294,7 @@
                                   },
                                   "currency": {
                                     "type": "string",
-                                    "description": "ISO 4217 code, lower case."
+                                    "description": "ISO 4217 code, upper case (USD)."
                                   }
                                 },
                                 "required": [
