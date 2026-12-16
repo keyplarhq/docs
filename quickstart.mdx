@@ -1,11 +1,13 @@
 ---
 title: "Quickstart"
-description: "Create a store, connect your gateway, and deliver your first purchase automatically."
+description: "Create a store and let setup walk you to your first delivered purchase."
 icon: "rocket"
 ---
 
-This is the shortest path from nothing to a real, working purchase. Budget about 30 minutes,
-most of it spent in your payment gateway's dashboard.
+This is the shortest path from nothing to a real, working purchase. Your store comes with a
+setup guide that walks you through each step and checks it against your live store, so you
+know it works before a customer finds out it doesn't. Budget about 30 minutes, most of it spent
+in your payment gateway's dashboard.
 
 ## Before you start
 
@@ -13,12 +15,12 @@ You need:
 
 - An account with **Stripe**, **Lemon Squeezy** or **Polar**, with at least one product already
   set up there
-- Permission to create webhooks and edit checkout settings in that account
+- Permission to connect apps or create API keys and webhooks in that account
 
-## Set up your store
+## Create your store
 
 <Steps>
-  <Step title="Create your store">
+  <Step title="Sign up">
     Go to [app.keyplar.com/signup](https://app.keyplar.com/signup), enter your email and pick a
     store name. Your store address is derived from it: `https://yourstore.keyplar.com`.
 
@@ -31,28 +33,35 @@ You need:
     </Note>
   </Step>
 
-  <Step title="Look around">
-    You land in your Keyplar dashboard on a plan without charge, with nothing to pay and no card to
-    enter. It covers a set number of new orders every month, shown on **Billing**. When you need
-    more, or your own domain, upgrade from **Billing**. See [Billing and plans](/billing) for what a
-    plan sets.
+  <Step title="Open setup">
+    The first time you sign in, your Keyplar dashboard opens on **Set up your store**. You're on
+    a plan without charge, with nothing to pay and no card to enter. See
+    [Billing and plans](/billing) for what a plan sets.
+  </Step>
+</Steps>
+
+## Set up your store
+
+Setup lists its steps on the left. A step shows as done only once it actually works — your
+gateway is connected, events are arriving, a buyer came back to your store — not when you click
+past it. You can **Skip for now** and come back to any step.
+
+<Steps>
+  <Step title="Tell us about your store">
+    Check your store name, pick what you sell (license keys, downloads, links and so on), choose
+    the gateway you use, and say whether you already sell elsewhere. Setup uses the answers to
+    suggest benefit types and, if you already sell, to offer importing your past orders.
   </Step>
 
   <Step title="Connect your payment gateway">
-    Open **Settings**. If your Stripe page shows a **Connect** button, click it and approve
-    Keyplar in Stripe — there's nothing to paste except the post-checkout redirect. Otherwise,
-    each gateway's panels hold two things you'll paste into the gateway, and two things you'll
-    paste back into Keyplar:
+    Keyplar learns about every purchase from your gateway, so nothing is delivered until it's
+    connected.
 
-    | Direction | What |
-    | --- | --- |
-    | Keyplar → gateway | Your webhook URL, `https://yourstore.keyplar.com/webhooks` |
-    | Keyplar → gateway | Your post-checkout redirect URL |
-    | Gateway → Keyplar | Secret key (or API key / access token) |
-    | Gateway → Keyplar | Webhook signing secret |
+    - **Stripe**: if the step shows a **Connect** button, click it and approve Keyplar in Stripe.
+      Otherwise, create a restricted key.
+    - **Lemon Squeezy** and **Polar**: create an API key in the gateway and paste it in.
 
-    Follow the page for the gateway you use — the events to subscribe to and the exact redirect
-    syntax differ:
+    Follow the page for your gateway — the key permissions, events and IDs differ:
 
     <CardGroup cols={3}>
       <Card title="Stripe" href="/gateways/stripe" />
@@ -60,51 +69,90 @@ You need:
       <Card title="Polar" href="/gateways/polar" />
     </CardGroup>
 
-    Secrets are encrypted before they're stored, and only your store can use them.
+    Keys are encrypted before they're stored, and only your store can use them.
   </Step>
 
-  <Step title="Create a benefit">
-    A benefit is the thing a customer actually receives. Open **Benefits** → **New benefit** and
-    create one — a **License key** benefit is the quickest to test, since it needs no file
-    upload.
+  <Step title="Receive purchase events">
+    Your gateway tells Keyplar about purchases, refunds and renewals through a webhook. Add the
+    **Webhook URL** the step shows (`https://yourstore.keyplar.com/webhooks`) to your gateway,
+    subscribe it to the listed events, and paste the endpoint's signing secret into Keyplar.
 
-    Give it a name your customers will see (for example, `Pro license`), and leave the options
-    at their defaults for now.
+    The step shows whether events get through: **Waiting for the first event** until one
+    arrives, **Receiving events** once they do, and **Events are being rejected** if the signing
+    secret is missing or wrong. See [Troubleshooting webhooks](/gateways/overview#troubleshooting-webhooks).
 
-    See [Benefits overview](/benefits/overview) for all five types.
+    With **Connect with Stripe** there's nothing to set up here: events come through the
+    Keyplar app.
   </Step>
 
-  <Step title="Create a product and map it to your gateway">
-    Open **Products** → **New product**. Name it, attach the benefit you just created, then fill
-    in the mapping field for your gateway:
+  <Step title="Bring in your products">
+    Keyplar matches every purchase to a product by its gateway ID. Click **Sync products** and
+    setup creates a Keyplar product for each product in your gateway, already mapped:
 
-    | Gateway | Paste this ID |
+    | Gateway | Mapped by |
     | --- | --- |
     | Stripe | Price ID (`price_…`) |
     | Lemon Squeezy | Variant ID |
     | Polar | Product ID |
 
-    This mapping is how an incoming purchase finds the right product. Get it wrong and the order
-    still arrives — Keyplar creates a placeholder product for it — but no benefits are delivered
-    until you fix the mapping.
+    Switch off anything Keyplar shouldn't deliver, like a donation or a product another tool
+    fulfills. Its orders are still recorded; nothing is delivered for it.
   </Step>
 
-  <Step title="Make a test purchase">
-    Buy your own product through your gateway's normal checkout, using a test card if the
-    gateway supports one.
+  <Step title="Choose what each product delivers">
+    A benefit is the thing a customer actually receives. For each product, create a benefit or
+    attach one you already have — a **License key** is the quickest to test, since it needs no
+    file upload. A product can deliver several benefits, such as a license key and a download.
 
-    After paying you should be redirected to your store and see the order — the product, the
-    benefit, and the license key — **without signing in**. That page stays valid for one hour.
+    A product marked **Delivers nothing yet** records the sale but gives the customer nothing.
+    See [Benefits overview](/benefits/overview) for every benefit type.
   </Step>
 
-  <Step title="Confirm it landed in admin">
-    Back in your Keyplar dashboard, open **Orders**. The purchase should be listed, with the customer's
-    email and the benefit granted against it. **Licenses** shows the key that was issued.
+  <Step title="Send buyers back to your store">
+    Copy the **Redirect URL** into your gateway's post-checkout setting. After paying, buyers
+    land on their order and get their key or download without signing in.
 
-    If the order is there but the benefit isn't, the product mapping didn't match — check
-    **Products** for a placeholder product holding that purchase.
+    The step is done once a buyer actually comes back through it, which your test purchase in
+    the next step does.
+  </Step>
+
+  <Step title="Make your first sale">
+    Buy your own product the way a customer would: create a 100% discount code in your gateway,
+    or pay the full price and refund yourself afterwards. Use a test card if your gateway is in
+    test mode.
+
+    The **Live status** panel ticks off each part as it works — gateway, events, products,
+    redirect, order. When **Your first order is in** appears, open the order to see what your
+    customer sees.
+
+    Refunding the order in your gateway revokes its benefits in Keyplar, so it's a good check of
+    that too.
   </Step>
 </Steps>
+
+Two optional steps appear when they apply: **Import your past orders** if you said you already
+sell elsewhere, and **Add your logo** if your plan includes branding.
+
+<Note>
+  Importing past orders needs a plan that includes import. See
+  [keyplar.com/pricing](https://keyplar.com/pricing), and **Billing** in your Keyplar dashboard
+  to change plan.
+</Note>
+
+## Finish later
+
+Click **Finish later** at the top of setup to go to your dashboard at any point. Nothing you've
+done is lost.
+
+- **Setup guide**, at the top of the sidebar, takes you back to the next open step. Its ring
+  shows how many steps are done, and turns to a warning colour if something you set up stops
+  working — a gateway that needs reconnecting, or webhooks being rejected.
+- Empty **Orders**, **Products** and **Benefits** pages link back into the step that fills them.
+- If setup stays unfinished, your store's admins get a few reminder emails in the first two
+  weeks, each about a step that's still open. A step you finish never gets one.
+
+**Setup guide** disappears once every required step works. Your gateway's settings page keeps
+showing whether events are arriving, for good.
 
 ## What to do next
 

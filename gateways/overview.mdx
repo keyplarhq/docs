@@ -122,8 +122,34 @@ placeholder into it — and existing orders pick up the benefits the next time t
 
 ## Checking a connection
 
-- **Settings** shows a **Configured** badge once credentials are saved.
+- **Settings** shows **Connected** beside the gateway once it's connected.
+- The **Webhook** panel on the gateway's page shows whether events are getting through — see
+  below.
 - Make a test purchase and confirm it appears under **Orders**.
 - If the order appears only after a delay, your redirect URL is probably missing or wrong.
-- If the order never appears, check the webhook's delivery log in your gateway — a rejected
-  signature means the webhook secret doesn't match.
+
+## Troubleshooting webhooks
+
+A webhook that fails Keyplar's signature check is rejected, and the gateway only shows it as a
+failed delivery in its own logs. So the **Webhook** panel on each gateway's page in your Keyplar
+dashboard, and the **Receive purchase events** step in setup, show what Keyplar saw:
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| **Waiting for the first event** | Nothing has arrived from this gateway yet. | Send a test event from the gateway's webhook page, or make a purchase. If it stays like this, check the endpoint uses your store's exact **Webhook URL** and is enabled. |
+| **Receiving events** · **Working** | Events arrive and pass the signature check. It shows when the last one came. | Nothing. |
+| **Events are being rejected** · **Not working** | Events arrive, but no signing secret is saved, or the saved one doesn't match. | Copy the signing secret from that webhook endpoint in your gateway, paste it into the **Keys** panel, and save. |
+| **Receiving events** · **Check secret** | Events get through, but a request was rejected recently. | If you rotated the secret in your gateway, paste the new one into Keyplar. A single rejection can also be a request that didn't come from your gateway, and needs nothing. |
+
+<Tip>
+  Each webhook endpoint has its own signing secret, and test mode and live mode endpoints are
+  separate. If you switched modes or recreated the endpoint, copy the secret again.
+</Tip>
+
+While events are rejected, refunds, renewals and cancellations don't reach Keyplar. Buyers who
+come back through the post-checkout redirect still get their order, because Keyplar fetches it
+from the gateway at that moment. Once the secret is fixed, the gateway's own retries usually
+deliver what was missed. Anything older can be brought in with [Import](/import).
+
+With **Connect with Stripe**, events come through the Keyplar app and there's no webhook or
+secret for you to manage, so the panel isn't shown.
