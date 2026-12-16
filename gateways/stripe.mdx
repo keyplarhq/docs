@@ -1,14 +1,23 @@
 ---
 title: "Stripe"
-description: "Connect a Stripe account with one click, then set the checkout redirect and map Price IDs."
+description: "Connect a Stripe account with Connect with Stripe or a restricted key, then set the checkout redirect and map Price IDs."
 icon: "stripe"
 ---
 
 Keyplar reads your Stripe orders, products and subscriptions, receives their events as they
 happen, and maps purchases to your catalog by **Price ID**.
 
-You connect with **Connect with Stripe**: you approve Keyplar inside Stripe, and there's no key
-to copy and no webhook to set up.
+## Which way to connect
+
+There are two ways to connect Stripe, and your store offers **one of them**. Open
+**Settings** → **Stripe** in your Keyplar dashboard to see which:
+
+- A **Connect** button in a **Stripe account** panel: use
+  [Connect with Stripe](#connect-with-stripe). You approve Keyplar inside Stripe, and there's no
+  key to copy and no webhook to set up.
+- **Keys** and **Webhook** panels instead: [connect with a restricted key](#connect-with-a-restricted-key).
+
+Both deliver the same orders, refunds and subscriptions. Only the setup differs.
 
 ## Connect with Stripe
 
@@ -56,16 +65,74 @@ Use the **⋮** menu on the Stripe page → **Disconnect**. Keyplar stops receiv
 To remove Keyplar's access completely, also uninstall the Keyplar app in Stripe under
 **Settings → Installed apps**.
 
-## Stores connected with a key
+## Connect with a restricted key
 
-Stores that connected with a key before **Connect with Stripe** existed keep working
-as they are. Their Stripe page still shows the key and webhook panels, so you can replace the
-key if you need to.
+<Steps>
+  <Step title="Create a restricted key">
+    In Stripe, go to **Developers → API keys → Create restricted key**, and give it these
+    permissions and nothing else:
+
+    | Resource | Permission |
+    | --- | --- |
+    | Checkout Sessions | Read |
+    | Customers | Read |
+    | Invoices | Read |
+    | Charges and Refunds | Read |
+    | Prices | Read |
+    | Products | Read |
+    | Subscriptions | Write |
+
+    Subscriptions needs **Write** so you and your customers can cancel a subscription from
+    Keyplar.
+
+    <Warning>
+      Keyplar doesn't accept your secret key (`sk_live_…`). Stripe doesn't allow third-party
+      services to collect it, and a restricted key limits what Keyplar can do to what it needs.
+    </Warning>
+  </Step>
+
+  <Step title="Add the webhook endpoint">
+    Go to **Developers → Webhooks → Add endpoint** and use the **Webhook URL** from the
+    **Webhook** panel on the Stripe page:
+
+    ```
+    https://yourstore.keyplar.com/webhooks
+    ```
+
+    Subscribe to exactly these events:
+
+    | Event | Why |
+    | --- | --- |
+    | `checkout.session.completed` | One-off purchases |
+    | `invoice.paid` | Subscription payments, first and every renewal |
+    | `charge.refunded` | Refunds — revokes the order's benefits |
+    | `customer.subscription.created` | Starts tracking a subscription |
+    | `customer.subscription.updated` | Plan changes, pauses, status changes |
+    | `customer.subscription.deleted` | Cancellation — revokes that subscription's benefits |
+
+    Other events are accepted and ignored, so a broader subscription does no harm — it's just
+    noise.
+  </Step>
+
+  <Step title="Save both in Keyplar">
+    In the **Keys** panel on the Stripe page, paste:
+
+    - **Restricted key** — the `rk_…` key
+    - **Webhook signing secret** — the endpoint's **Signing secret** (`whsec_…`)
+
+    Save. Keys are stored encrypted and never shown again; you replace them rather than read
+    them.
+  </Step>
+</Steps>
+
+To stop using the key, use the **⋮** menu on the Stripe page → **Remove keys**, then delete the
+restricted key and the webhook endpoint in Stripe.
 
 <Tip>
-  Switch when you can: click **Connect** in the **Stripe account** panel and approve Keyplar in
-  Stripe. Once Stripe shows **Connected**, delete the old key and webhook endpoint in
-  Stripe — Keyplar no longer uses them, and the key panels disappear from the page.
+  Connected with a key, and your Stripe page now also shows a **Stripe account** panel? Click
+  **Connect** there and approve Keyplar in Stripe. Once it shows **Connected**, delete the old
+  restricted key and webhook endpoint in Stripe — Keyplar no longer uses them, and the key panels
+  disappear from the page.
 </Tip>
 
 ## Set the post-checkout redirect
@@ -132,13 +199,17 @@ import — benefits come from your Keyplar catalog once the mapping is in place.
 
 ## Testing
 
-Connect your Stripe account in **test mode** to try the whole flow without real money: click
-**Test mode** beside **Connect** in the **Stripe account** panel.
+Try the whole flow in Stripe's **test mode**, without real money:
+
+- **Connect with Stripe**: click **Test mode** beside **Connect** in the **Stripe account** panel.
+- **Restricted key**: create the key and webhook endpoint in test mode, and save the `rk_test_…`
+  key with that endpoint's signing secret.
+
 Stripe's test card `4242 4242 4242 4242` with any future expiry works for a full round trip
 through checkout, redirect and order creation.
 
 <Note>
-  A store holds one Stripe connection at a time. When you're ready to sell, click **Live mode**
-  in the **Stripe account** panel and approve Keyplar on your live account — it replaces the
-  test connection.
+  A store holds one Stripe connection at a time. When you're ready to sell, connect your live
+  account the same way — with **Live mode** in the **Stripe account** panel, or by saving a live
+  `rk_live_…` key and that endpoint's signing secret. It replaces the test connection.
 </Note>
