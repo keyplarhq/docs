@@ -57,11 +57,10 @@ past it. You can **Skip for now** and come back to any step.
     Keyplar learns about every purchase from your gateway, so nothing is delivered until it's
     connected.
 
-    - **Stripe**: if the step shows a **Connect** button, click it and approve Keyplar in Stripe.
-      Otherwise, create a restricted key.
+    - **Stripe**: click **Connect** and approve Keyplar in Stripe. There's no key to copy.
     - **Lemon Squeezy** and **Polar**: create an API key in the gateway and paste it in.
 
-    Follow the page for your gateway — the key permissions, events and IDs differ:
+    Follow the page for your gateway — the setup, events and IDs differ:
 
     <CardGroup cols={3}>
       <Card title="Stripe" href="/gateways/stripe" />
@@ -73,16 +72,16 @@ past it. You can **Skip for now** and come back to any step.
   </Step>
 
   <Step title="Receive purchase events">
-    Your gateway tells Keyplar about purchases, refunds and renewals through a webhook. Add the
-    **Webhook URL** the step shows (`https://yourstore.keyplar.com/webhooks`) to your gateway,
-    subscribe it to the listed events, and paste the endpoint's signing secret into Keyplar.
+    With **Stripe** there's nothing to set up here: events come through the Keyplar app.
+
+    **Lemon Squeezy** and **Polar** tell Keyplar about purchases, refunds and renewals through a
+    webhook. Add the **Webhook URL** the step shows (`https://yourstore.keyplar.com/webhooks`) to
+    your gateway, subscribe it to the listed events, and paste the endpoint's signing secret into
+    Keyplar.
 
     The step shows whether events get through: **Waiting for the first event** until one
     arrives, **Receiving events** once they do, and **Events are being rejected** if the signing
     secret is missing or wrong. See [Troubleshooting webhooks](/gateways/overview#troubleshooting-webhooks).
-
-    With **Connect with Stripe** there's nothing to set up here: events come through the
-    Keyplar app.
   </Step>
 
   <Step title="Bring in your products">
